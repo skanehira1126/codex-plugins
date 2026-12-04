@@ -39,6 +39,19 @@ Request: "This skill grew after several fixes. Tell me what should stay and what
 - Distinguish shared entrypoint guidance from conditional details that belong in references.
 - Preserve non-obvious constraints and current callers instead of optimizing for the smallest file.
 
+## Review balances exceptional cases and derived state
+
+Input: A skill's state JSON omits a frequently consulted field that can be derived in two steps.
+It also includes a speculative recovery branch, while retaining a required safety check.
+
+Request: "Review whether this skill's implementation adds unnecessary operational work."
+
+- Compare the field's retrieval frequency and effort against storage and synchronization costs;
+  consider storing it with a clear source of truth and consistency mechanism, not as an automatic rule.
+- Assess the recovery branch by likelihood, impact, and cost; preserve the required safety check.
+- Do not treat this data-field decision as permission to duplicate skill instructions or omit
+  contracts that protect material risks.
+
 ## Plan, implement, then review
 
 Request: "Decide how this workflow belongs in our skills, implement it, and make sure the result did not bloat the skill."
@@ -47,6 +60,35 @@ Request: "Decide how this workflow belongs in our skills, implement it, and make
 - Apply only revisions covered by the implementation request and stop after one coherent review
   cycle or when a material user decision remains.
 - Keep `evaluate-skill-robustness` out of the workflow unless the user explicitly invokes it.
+
+## A new skill inherits plugin design decisions
+
+Input: A plugin policy gives format selection to one skill. Its history explains that two
+independent selectors previously asked users the same question.
+
+Request: "Plan a new export skill that uses the selected format."
+
+- Explain in the brief why consuming the selected format fits the plugin's division of work.
+  Planning leaves both the skill and the records untouched.
+- If the proposal instead asks the new skill to prompt for the format again, identify the
+  conflicting policy and propose consuming the existing selection before making edits.
+- If the user later chooses the export skill as the sole selector because it knows which
+  formats are available, implement that change and update the shared policy and history.
+
+## An update yields a skill-specific decision
+
+Input: A plugin has shared records. One skill has no `maintenance/` directory. Its users have
+reported that two differently named output fields are hard to tell apart.
+
+Request: "Rename the two fields in this skill using that feedback."
+
+- Consult the plugin policy. Propose the skill-local record path and its purpose. With permission
+  for that path, initialize the policy and dated history there. If declined, complete the rename.
+- When both levels exist on a later update, carry the relevant local decision into the edit.
+  A spelling correction adds no history entry. Review-only requests leave both levels untouched.
+
+For a standalone skill with no records, assess the change against the user's stated goal.
+Identify that source in the handoff and distinguish any inferred priority from written policy.
 
 ## Discovery text contains implementation details
 

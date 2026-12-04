@@ -1,6 +1,6 @@
 ---
 name: shape-skill-change
-description: Plan or review Codex skills and plugin workflows for scope, concise instructions, and maintainability. Use when deciding whether to create, update, extend, split, or avoid a skill, or auditing existing skills for duplication and bloat. Excludes mechanical edits with no boundary question and cross-model robustness testing.
+description: Plan and review Codex skill changes using the plugin's purpose and relevant maintenance history. Use when creating or updating a skill, deciding whether to add or split one, or auditing skills and plugin workflows for scope, duplication, and bloat. Excludes purely mechanical edits and cross-model robustness testing.
 ---
 
 # Shape Skill Change
@@ -10,13 +10,46 @@ the change; it does not edit skill files by itself.
 
 ## Route the request
 
-- **Before implementation:** read [planning.md](references/planning.md) and produce a decision brief.
+- **Before implementation:** check policy fit first. When a plan is requested or the change
+  needs a design decision, read [planning.md](references/planning.md) and produce a decision brief.
 - **Existing skill or implemented change:** read [review.md](references/review.md).
-- **Both:** plan first; when implementation is requested, continue with `skill-creator` and then
-  review without another planning approval. Planning and review alone do not authorize edits.
+- **Implementation requested:** pass the scoped change to `skill-creator`, then review the result
+  without another planning approval. Planning and review alone leave skills and design records unchanged.
 
 Read only the reference needed for the current phase. Do not run `evaluate-skill-robustness`
 unless the user explicitly invokes that separate, high-cost workflow.
+
+## Check policy fit
+
+1. Look for `maintenance/` at the target plugin root, then at the target skill root. A new
+   skill starts with its parent plugin's records. A standalone skill uses its own root. Read
+   the current `policy.md` at each applicable level and consult relevant `history.md` entries
+   for the reasons behind earlier decisions.
+2. Compare the proposed audience, outcome, and responsibilities with the applicable purpose,
+   priorities, and division of work. If written policy is missing, identify the basis available
+   in the user's stated goal, plugin manifest, or existing skills. Label any inferred intent.
+3. Before choosing a design or starting an edit, state the fit and the specific criterion that
+   supports it in the brief or handoff. For a mismatch, name the conflict and propose an
+   adjustment to the change or its placement. If resolving it requires a new policy direction,
+   use the user's explicit decision or ask before implementing the conflicting part.
+
+## Maintain design records
+
+For an implementation handoff, include the relevant decision and where to record it. Keep a
+shared priority or a decision about how skills divide the work at plugin scope. Keep a decision
+specific to one skill at skill scope. Record each decision in one place.
+
+If the decision needs a new `maintenance/` directory, give its path and purpose and obtain the
+user's permission before creating it. Reuse permission already granted for that location. If
+permission is pending or declined, continue the requested skill work without creating the directory.
+
+Initialize both files from the agreed design and the change actually made.
+
+- `policy.md` describes who the plugin or skill serves, what it should achieve, and what takes
+  priority in a trade-off. Revise it when that direction changes.
+- `history.md` preserves the reason for a decision. After implementation, append a short dated
+  entry with the observation or feedback and what changed as a result. Skip routine edits that
+  add no insight for a future maintainer.
 
 ## Use one boundary model
 

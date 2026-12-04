@@ -3,6 +3,17 @@
 このリポジトリで配布するpluginのrelease noteを記録する。2026-08-30以降はこのファイルを
 release noteの正本とし、既存のskill別changelogは過去履歴として保持する。
 
+## 2026-12-04
+
+### skill-development 0.8.0
+
+- `shape-skill-change` は新設・更新案がプラグインと対象スキルの設計方針に合うかを実装前に判定し、根拠または食い違う点を示す。関連する履歴を参照し、実装後に次の改修へ引き継ぐ判断理由を記録する。記録先の新設には場所と用途を示して許可を得る。
+- レビューでは、例外対応の発生可能性・影響・コストと、派生可能な状態情報の参照頻度・取得負担・整合性維持コストを比較する観点を追加した。必要な契約や安全対策は維持する。
+
+### abstractum 0.4.2 / agent-coordination 0.6.3 / document-authoring 0.8.1 / python-coding 0.9.1 / revision-hygiene 0.1.3
+
+- 全6プラグインの直下に `maintenance/policy.md` と `maintenance/history.md` を追加した。各プラグインの目的と、次の改修で参照できる過去の判断理由をまとめた。
+
 ## 2026-11-28
 
 ### python-coding 0.9.0

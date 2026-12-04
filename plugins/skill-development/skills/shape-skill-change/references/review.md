@@ -1,7 +1,7 @@
 # Review a Skill or Plugin
 
-Use this workflow for existing skills or implemented changes. Review the current result, not the
-history of rejected ideas. For a plugin audit, inspect every skill's entrypoint and metadata, then
+Use this workflow for existing skills or implemented changes. Judge the current result against
+its intended contract. For a plugin audit, inspect every skill's entrypoint and metadata, then
 follow its resource paths; report which skills need changes and which should remain as they are.
 
 ## 1. Recover the intended contract
@@ -21,6 +21,9 @@ Check:
 - **Discovery:** The description leads with the intended task and distinguishes likely misroutes;
   detailed procedures stay in the body. Invocation policy and UI prompts agree with this boundary.
 - **Boundary coherence:** The skill still owns one recognizable goal and success criterion.
+- **Policy fit:** Check the implemented outcome and responsibilities against the criterion used
+  before implementation, including any change of direction the user approved. For a standalone
+  audit, apply the entrypoint's fit check to the current design.
 - **Instruction value:** Apply the entrypoint's removal test. Fixed steps and absolute language
   need a concrete correctness, permission, or workflow reason; preserve justified local conventions.
 - **Instruction structure:** Apply the entrypoint's format choices so steps, parallel rules, and
@@ -32,6 +35,13 @@ Check:
   `AGENTS.md`, or plugin metadata.
 - **Evidence discipline:** A single failure, preference, or implementation detail has not become a
   universal rule without a demonstrated need.
+- **Proportionate edge handling:** Review exceptional cases in instructions and supporting code
+  against their likelihood, impact, and handling cost. Remove speculative branches or requirements
+  that burden ordinary use without sufficient benefit; retain required contracts and serious risks.
+- **Derived state:** When a workflow stores or excludes information derivable from other state,
+  compare retrieval frequency and effort with duplication, staleness, and update costs. Do not
+  exclude a frequently used field solely because it can be derived; where storing it is worthwhile,
+  identify the authoritative source and how consistency is maintained.
 - **Resource hygiene:** Every reference, script, asset, example, test, and compatibility layer has
   a current caller and a distinct purpose.
 - **Handoffs:** Editing, model evaluation, external writes, and other costly actions respect the

@@ -1,6 +1,6 @@
 {
   "name": "revision-hygiene",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "A cross-artifact review-revision overlay that removes obsolete residue while preserving current contracts and material safeguards.",
   "author": {
     "name": "あお"

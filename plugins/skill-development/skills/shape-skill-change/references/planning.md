@@ -79,6 +79,7 @@ Return:
 
 ## Evidence
 
+- Policy fit: <applicable purpose or priority and how the proposed work fits or conflicts>
 - <comparison with the closest existing skill>
 - <trigger/input/output/success-criteria evidence>
 

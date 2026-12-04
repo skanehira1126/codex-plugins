@@ -28,6 +28,7 @@
 
 ## Skill の作成・更新規約
 
+- skill の作成・更新では、[`shape-skill-change` の方針との照合手順](plugins/skill-development/skills/shape-skill-change/SKILL.md#check-policy-fit)に従い、変更案がプラグインと対象スキルの目的・責務に合うかを実装前に確認してください。
 - skill ディレクトリ名と frontmatter の `name` は同じ kebab-case にしてください。
 - `description` には「何をする skill か」だけでなく、「どのような依頼で使用するか」を具体的に記載してください。誤発火しやすい場合は非対象も記載してください。
 - `SKILL.md` は、エージェントがそのまま実行できる命令として記述してください。背景説明を増やすより、判断基準、手順、完了条件を明確にしてください。
