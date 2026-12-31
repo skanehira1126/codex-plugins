@@ -43,9 +43,21 @@ description: >-
 一度しか使わないことだけで関数化を禁止しない。ただし、独立概念、契約、副作用境界、テスト対象、または主要処理を明確にする意味単位を持たない薄い関数は作らない。
 
 ```python
-def apply_all(result, items):
+from collections.abc import Callable, Iterable
+
+
+def apply_all(result: int, items: Iterable[Callable[[int], int]]) -> int:
+    """各要素の処理を順番に適用する。
+
+    Args:
+        result: 最初の処理に渡す初期値。
+        items: 直前の結果を受け取る関数を適用順に並べたもの。
+
+    Returns:
+        最後の処理結果。itemsが空なら初期値。
+    """
     for item in items:
-        result = item.apply(result)
+        result = item(result)
     return result
 ```
 

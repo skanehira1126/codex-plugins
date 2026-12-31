@@ -1,7 +1,7 @@
 {
   "name": "python-coding",
-  "version": "0.9.1",
-  "description": "Shared Python coding and CLI guidance with focused skills for design, testing, compatibility, and Polars.",
+  "version": "0.10.0",
+  "description": "Shared Python guidance for type annotations, docstrings, comments, and CLIs with focused skills for design, testing, compatibility, and Polars.",
   "author": {
     "name": "あお"
   },
@@ -11,7 +11,7 @@
     "logo": "./assets/logo-abstract.png",
     "composerIcon": "./assets/logo-abstract.png",
     "shortDescription": "Pythonの設計・実装・テスト・レビューを支援",
-    "longDescription": "Pythonの実装・修正・レビューに共通の指針を適用し、設計・テスト・互換性・Polarsの用途別Skillを必要に応じて選ぶ個人用Pluginです。コメントの役割と根拠、argparseで実行関数を登録して共通入口から呼ぶCLIの構成をreferenceで扱います。",
+    "longDescription": "Pythonの実装・修正・レビューに共通の指針を適用し、設計・テスト・互換性・Polarsの用途別Skillを必要に応じて選ぶ個人用Pluginです。関数・メソッドの引数と戻り値に型注釈を付け、関数・メソッド・クラスのdocstringで使い方を説明します。コメントの役割と根拠、argparseで実行関数を登録して共通入口から呼ぶCLIの構成も扱います。",
     "developerName": "あお",
     "category": "Developer Tools",
     "capabilities": [

@@ -21,15 +21,32 @@ import argparse
 
 
 def cli_greet(name: str, upper: bool) -> None:
+    """挨拶を標準出力に表示し、Noneを返す。
+
+    Args:
+        name: 挨拶する相手の名前。
+        upper: Trueなら名前を含む挨拶全体を大文字にする。
+    """
     message = f"Hello, {name}!"
     print(message.upper() if upper else message)
 
 
 def cli_add(left: int, right: int) -> None:
+    """整数の和を標準出力に表示し、Noneを返す。
+
+    Args:
+        left: 加算する最初の整数。
+        right: 最初の整数に足す値。
+    """
     print(left + right)
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """各サブコマンドの引数と実行関数を登録する。
+
+    Returns:
+        greetとaddを受け付ける引数パーサー。
+    """
     parser = argparse.ArgumentParser(prog="example")
     subparsers = parser.add_subparsers()
 
@@ -47,6 +64,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> None:
+    """指定のコマンドを実行し、未指定ならヘルプを表示する。戻り値はNone。
+
+    Args:
+        argv: プログラム名を除く引数の列。Noneならコマンドラインから読み取る。
+    """
     parser = build_parser()
     kwargs = vars(parser.parse_args(argv))
     func = kwargs.pop("func", None)
