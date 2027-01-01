@@ -21,10 +21,11 @@ unless the user explicitly invokes that separate, high-cost workflow.
 
 ## Check policy fit
 
-1. Look for `maintenance/` at the target plugin root, then at the target skill root. A new
-   skill starts with its parent plugin's records. A standalone skill uses its own root. Read
-   the current `policy.md` at each applicable level and consult relevant `history.md` entries
-   for the reasons behind earlier decisions.
+1. Check the current policy and relevant decisions for the target plugin, then the skill.
+   A new skill starts with its parent plugin's records. A standalone skill uses its own.
+   Search the project's enabled tool for tracking design decisions, such as Knowledge Refinery.
+   If there is no such tool or it lacks relevant policy or history, consult existing
+   `maintenance/policy.md` and relevant `maintenance/history.md` entries at each applicable root.
 2. Compare the proposed audience, outcome, and responsibilities with the applicable purpose,
    priorities, and division of work. If written policy is missing, identify the basis available
    in the user's stated goal, plugin manifest, or existing skills. Label any inferred intent.
@@ -35,21 +36,20 @@ unless the user explicitly invokes that separate, high-cost workflow.
 
 ## Maintain design records
 
-For an implementation handoff, include the relevant decision and where to record it. Keep a
-shared priority or a decision about how skills divide the work at plugin scope. Keep a decision
-specific to one skill at skill scope. Record each decision in one place.
+Include the decision and its destination in the implementation handoff. Keep shared priorities
+and the division of work at plugin scope, and decisions specific to one skill at skill scope.
+After implementation, record the observation or feedback and resulting change once. Skip
+routine edits that add no insight for a future maintainer.
 
-If the decision needs a new `maintenance/` directory, give its path and purpose and obtain the
-user's permission before creating it. Reuse permission already granted for that location. If
-permission is pending or declined, continue the requested skill work without creating the directory.
-
-Initialize both files from the agreed design and the change actually made.
-
-- `policy.md` describes who the plugin or skill serves, what it should achieve, and what takes
-  priority in a trade-off. Revise it when that direction changes.
-- `history.md` preserves the reason for a decision. After implementation, append a short dated
-  entry with the observation or feedback and what changed as a result. Skip routine edits that
-  add no insight for a future maintainer.
+- **With a history tool**, save the decision and any policy change there under its permission
+  rules, even if the search found no records. Leave `maintenance/` untouched. Report any
+  unsaved decision.
+- **Without a history tool**, use `maintenance/` at the relevant root. Before creating a
+  directory, give its path and purpose and obtain permission. Reuse permission already granted
+  for that location. If pending or declined, continue the skill work without creating it.
+  Initialize both files from the agreed design and the change actually made.
+  - `policy.md` states the intended audience, goals, and priorities. Revise it when they change.
+  - Append a short dated entry to `history.md` explaining what changed and why.
 
 ## Use one boundary model
 

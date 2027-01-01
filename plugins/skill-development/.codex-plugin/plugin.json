@@ -1,6 +1,6 @@
 {
   "name": "skill-development",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Plan and audit Codex skill changes using plugin design policy and maintenance history, with explicitly approved model-profile evaluation.",
   "author": {
     "name": "あお"

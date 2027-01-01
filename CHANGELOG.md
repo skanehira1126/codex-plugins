@@ -3,6 +3,12 @@
 このリポジトリで配布するpluginのrelease noteを記録する。2026-08-30以降はこのファイルを
 release noteの正本とし、既存のskill別changelogは過去履歴として保持する。
 
+## 2027-01-01
+
+### skill-development 0.9.0
+
+- `shape-skill-change` は、設計方針の確認と判断理由の記録にプロジェクトの履歴管理ツールを優先する。`maintenance/` を作成・更新するのはツールがない場合に限り、既存のファイルにだけ残る判断は引き続き参照できる。
+
 ## 2026-12-31
 
 ### python-coding 0.10.0

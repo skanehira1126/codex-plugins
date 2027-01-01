@@ -75,10 +75,23 @@ Request: "Plan a new export skill that uses the selected format."
 - If the user later chooses the export skill as the sole selector because it knows which
   formats are available, implement that change and update the shared policy and history.
 
-## An update yields a skill-specific decision
+## A project uses a history tool
 
-Input: A plugin has shared records. One skill has no `maintenance/` directory. Its users have
-reported that two differently named output fields are hard to tell apart.
+Input: The project's history tool holds the plugin's current policy. An earlier decision about
+one skill's output appears only in its existing `maintenance/history.md`.
+
+Request: "Update this skill's output to reflect the latest feedback."
+
+- Consult the tool and use the relevant local history to explain the earlier choice.
+- Record the new decision once in the tool at skill scope. Leave `maintenance/` unchanged.
+- With an empty search result and no local files, still use the tool. Do not propose creating
+  `maintenance/`. If the tool denies a write, report the unsaved decision.
+- Planning or review alone leaves both the tool and the files unchanged.
+
+## An update without a history tool yields a skill-specific decision
+
+Input: The project has no history tool. The plugin has shared records. One skill has no
+`maintenance/` directory. Its users find two differently named output fields hard to tell apart.
 
 Request: "Rename the two fields in this skill using that feedback."
 
